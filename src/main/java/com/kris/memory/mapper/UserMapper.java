@@ -1,0 +1,30 @@
+package com.kris.memory.mapper;
+
+import com.kris.memory.entity.User;
+import org.apache.ibatis.annotations.*;
+
+@Mapper
+public interface UserMapper {
+
+    @Insert("INSERT INTO user(nickname, phone, email, password) VALUES(#{nickname}, #{phone}, #{email}, #{password})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    int insert(User user);
+
+    @Select("SELECT * FROM user WHERE phone = #{phone}")
+    User findByPhone(String phone);
+
+    @Select("SELECT * FROM user WHERE email = #{email}")
+    User findByEmail(String email);
+
+    @Select("SELECT * FROM user WHERE nickname = #{nickname}")
+    User findByNickname(String nickname);
+
+    @Select("SELECT * FROM user WHERE token = #{token}")
+    User findByToken(String token);
+
+    @Update("UPDATE user SET token = #{token} WHERE id = #{id}")
+    int updateToken(@Param("id") Integer id, @Param("token") String token);
+
+    @Delete("DELETE FROM user WHERE id = #{id}")
+    int deleteById(Integer id);
+}
